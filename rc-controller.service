@@ -1,0 +1,14 @@
+[Unit]
+Description=RC Controller
+After=multi-user.target
+
+[Service]
+Type=simple
+User=grouper
+WorkingDirectory=/home/grouper
+ExecStart=/home/grouper/rcenv/bin/python3 /home/grouper/main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
